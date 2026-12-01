@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://tutkaj.pl/sitemap.xml
