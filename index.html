@@ -72,7 +72,7 @@ linear-gradient(var(--c) 0 0) right bottom/var(--l) var(--t) no-repeat,linear-gr
 .hero picture img{object-fit:cover;object-position:50% 45%}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(22,7,9,.84) 0%,rgba(22,7,9,.62) 30%,rgba(22,7,9,.12) 52%,rgba(22,7,9,0) 70%),linear-gradient(180deg,rgba(22,7,9,.55) 0,rgba(22,7,9,0) 140px)}
 .hero .w{position:relative;z-index:2;width:100%;max-width:1440px;padding-top:130px;padding-bottom:clamp(48px,9vh,110px)}
-.hero-t{max-width:680px;--k-in:-26px -30px;--k-c:rgba(255,255,255,.7);--k-l:34px}
+.hero-t{max-width:min(680px,44vw);--k-in:-26px -30px;--k-c:rgba(255,255,255,.7);--k-l:34px}
 .hero h1{font-size:clamp(42px,4.4vw,66px);font-weight:600;margin-bottom:22px}
 .hero h1 span{display:block;font-style:italic;font-weight:500;font-size:.62em;margin-top:14px;line-height:1.15}
 .hero p{font-size:20px;line-height:1.55;max-width:520px;margin-bottom:30px}
@@ -86,7 +86,7 @@ linear-gradient(var(--c) 0 0) right bottom/var(--l) var(--t) no-repeat,linear-gr
 .strz button{width:52px;height:52px;border:1.5px solid var(--tekst);background:none;cursor:pointer;color:var(--tekst);display:grid;place-items:center}
 .strz button:hover{background:var(--tekst);color:#fff}
 .strz svg{width:20px;height:20px}
-.tasma{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:18px 24px 6px;margin:0 -24px;cursor:grab;overscroll-behavior-x:contain}
+.tasma{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:18px 24px 6px;margin:0 -24px;cursor:grab;overscroll-behavior-x:contain;scroll-padding:0 24px}
 .tasma::-webkit-scrollbar{display:none}
 .tasma.drag{cursor:grabbing;scroll-snap-type:none}
 .tasma.drag a,.tasma.drag img{pointer-events:none}
@@ -104,7 +104,7 @@ linear-gradient(var(--c) 0 0) right bottom/var(--l) var(--t) no-repeat,linear-gr
 .zakl{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
 .zakl button{font:600 16px/1 var(--sans);padding:13px 20px;border:1.5px solid var(--linia);background:#fff;color:var(--tekst);cursor:pointer}
 .zakl button[aria-selected=true]{background:var(--wino);border-color:var(--wino);color:#fff}
-.rzad{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:14px 24px 4px;margin:0 -24px;cursor:grab}
+.rzad{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:14px 24px 4px;margin:0 -24px;cursor:grab;scroll-padding:0 24px}
 .rzad::-webkit-scrollbar{display:none}
 @media (min-width:701px){.tasma,.rzad{margin-right:calc((100% - 100vw)/2);padding-right:48px}}
 .rzad[hidden]{display:none}
@@ -209,6 +209,10 @@ fieldset{border:0;padding:0;margin:0}
 @media (max-width:1100px){
 .menu{gap:20px}.menu a{font-size:15px}
 }
+@media (min-width:701px) and (max-width:1600px){
+.hero::after{background:linear-gradient(90deg,rgba(22,7,9,.88) 0%,rgba(22,7,9,.74) 34%,rgba(22,7,9,.3) 52%,rgba(22,7,9,0) 68%),linear-gradient(180deg,rgba(22,7,9,.55) 0,rgba(22,7,9,0) 140px)}
+.hero-t{--k-in:-22px -14px}
+}
 @media (max-width:960px){
 .top .menu,.pasek .menu{display:none}
 .burger{display:block}
@@ -226,7 +230,7 @@ fieldset{border:0;padding:0;margin:0}
 @media (max-width:700px){
 body{font-size:17px}
 .w{padding:0 20px}
-.tasma,.rzad{padding-left:20px;padding-right:20px;margin:0 -20px}
+.tasma,.rzad{padding-left:20px;padding-right:20px;margin:0 -20px;scroll-padding:0 20px}
 .top .w{height:64px}
 .znak b{font-size:23px}
 .znak span{font-size:12px}
@@ -234,6 +238,7 @@ body{font-size:17px}
 .hero picture img{object-position:50% 30%}
 .hero::after{background:linear-gradient(180deg,rgba(22,7,9,.5) 0,rgba(22,7,9,0) 110px),linear-gradient(0deg,rgba(22,7,9,.92) 0%,rgba(22,7,9,.78) 40%,rgba(22,7,9,0) 66%)}
 .hero .w{padding-top:90px;padding-bottom:28px}
+.hero-t{max-width:none}
 .hero-t::before{display:none}
 .hero h1{font-size:clamp(34px,9.6vw,44px);margin-bottom:14px}
 .hero h1 span{margin-top:8px}
@@ -306,7 +311,7 @@ body{font-size:17px}
 </div>
 <div class="tasma" id="tasma-sesje">
 <a class="sesja" href="#cennik" data-cen="ciaza"><div class="ft kadr"><img src="img/k-ciaza.webp" width="800" height="1000" alt="Sesja ciążowa w plenerze z rodziną" loading="lazy"></div><h3>Sesja ciążowa</h3><p>W studio lub w plenerze, ok. 1 h. Kilkanaście sukni dla mam do wyboru, ujęcia z przyszłym tatą i starszym rodzeństwem.</p><span class="cena">od 500 zł</span></a>
-<a class="sesja" href="#cennik" data-cen="noworodek"><div class="ft kadr"><img src="img/k-noworodek.webp" width="800" height="1000" alt="Noworodek śpiący na dłoni mamy" loading="lazy"></div><h3>Sesja noworodkowa</h3><p>W studio, ok. 2 h, spokojnie i w cieple. Ubranka dla maluszka i mamy zapewniam.</p><span class="cena">od 500 zł</span></a>
+<a class="sesja" href="#cennik" data-cen="noworodek"><div class="ft kadr"><img src="img/k-noworodek.webp" width="800" height="1000" alt="Tata tulący noworodka podczas sesji w studio" loading="lazy"></div><h3>Sesja noworodkowa</h3><p>W studio, ok. 2 h, spokojnie i w cieple. Ubranka dla maluszka i mamy zapewniam.</p><span class="cena">od 500 zł</span></a>
 <a class="sesja" href="#cennik" data-cen="rodzina"><div class="ft kadr"><img src="img/k-rodzina.webp" width="640" height="800" alt="Rodzinna sesja w jesiennym sadzie" loading="lazy"></div><h3>Sesja rodzinna</h3><p>Urodziny, rocznica, piękna wiosna albo jesień. W studio lub w plenerze, ok. 1 h.</p><span class="cena">od 500 zł</span></a>
 <a class="sesja" href="#cennik" data-cen="lifestyle"><div class="ft kadr"><img src="img/k-lifestyle.webp" width="800" height="1000" alt="Sesja lifestyle w domu, tata z noworodkiem" loading="lazy"></div><h3>Sesja lifestyle</h3><p>U Was w domu, ok. 2 h. Naturalne kadry z codzienności, 30 ujęć z ok. 90 przygotowanych.</p><span class="cena">900 zł</span></a>
 <a class="sesja" href="#rezerwacja"><div class="ft kadr"><img src="img/k-slub.webp" width="640" height="800" alt="Państwo młodzi na drewnianym pomoście" loading="lazy"></div><h3>Ślubne historie</h3><p>Od przygotowań i zapinania mankietów po pierwszy taniec. Opowiadam zdjęciami Wasz dzień.</p><span class="cena">zapytaj o termin</span></a>
@@ -399,7 +404,7 @@ body{font-size:17px}
 <div class="w rez">
 <div>
 <h2>Zarezerwuj sesję</h2>
-<p style="margin-top:18px;color:var(--szary)">Napisz, jaką sesję planujesz i w jakim terminie. Odpowiem z propozycją dnia i miejsca. Terminy sesji noworodkowych najlepiej rezerwować jeszcze w ciąży.</p>
+<p style="margin-top:18px;color:var(--szary)">Napisz, jaką sesję planujesz i w jakim terminie. Odpowiem z propozycją dnia i miejsca.</p>
 <ul class="kont">
 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg><a href="tel:+48607234636">+48 607 234 636</a></li>
 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 6h18v12H3z"/><path d="M3 6l9 7 9-7"/></svg><a href="mailto:fotograf@tutkaj.pl">fotograf@tutkaj.pl</a></li>
